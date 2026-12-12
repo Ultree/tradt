@@ -2,6 +2,17 @@
 
 轻量、零外部 Python 依赖的跨市场股票看盘、多策略回测与多模型 AI 投研桌面终端（原生 macOS 应用 + 本地 Web 终端）。
 
+> 官网：**[tradt.cc](https://tradt.cc)** · 最新发行版：**[Tradt v2.0.0](https://github.com/Ultree0/tradt/releases/latest)** · 开源协议：MIT
+
+## 下载安装（Release Assets）
+
+| 安装包（Assets） | 适用平台 | 大小 | 下载 |
+| --- | --- | --- | --- |
+| **`Tradt-2.0.0-macOS.dmg`** | macOS (Apple Silicon / Intel) | 2.3 MB | **[立即下载 (.dmg)](https://github.com/Ultree0/tradt/releases/download/v2.0.0/Tradt-2.0.0-macOS.dmg)** |
+| 全部历史版本与源码归档 | macOS / 源码运行 | - | [查看 Releases](https://github.com/Ultree0/tradt/releases) |
+
+> 下载 `.dmg` 双击打开，将 `Tradt` 拖入「应用程序」即可使用（首次打开如遇系统提示“无法验证开发者”，右键点击 `Tradt.app` → 选择「打开」即可）。
+
 > 覆盖 **A股 / 港股 / 美股** 实时行情、30 日资金流向、资金雷达、16 只核心宽基 ETF 共振观测、全球 20 大指数、今日市场热点词云、多策略库（含 Python 代码策略导入）与 **多模型 AI 并发会诊**。
 
 ---
