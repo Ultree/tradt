@@ -1,6 +1,6 @@
-# Tradt.
+# Tradt 个人投资者股票AI监测系统
 
-轻量、零外部 Python 依赖的跨市场股票看盘、多策略回测与多模型 AI 投研桌面终端（原生 macOS 应用 + 本地 Web 终端）。
+一款轻量、零外部 Python 依赖的跨市场股票看盘、支持A股、港股以及美股。支持自定义策略回测，可以多模型 AI投研。桌面终端（原生 macOS 应用 + 本地 Web 终端）。
 
 > 官网：**[tradt.cc](https://tradt.cc)** · 最新发行版：**[Tradt v2.0.0](https://github.com/Ultree0/tradt/releases/latest)** · 开源协议：MIT
 
