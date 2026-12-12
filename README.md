@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="./docs/icon.png" width="44" align="absmiddle" alt="Tradt" />&nbsp;&nbsp;Tradt
+  <img src="./docs/icon.png" width="68" align="absmiddle" alt="Tradt" />&nbsp;&nbsp;Tradt
 </h1>
 
 <p align="center">
