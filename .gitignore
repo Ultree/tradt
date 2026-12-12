@@ -1,0 +1,26 @@
+# User data, API keys & local caches (NEVER commit)
+data/
+user_data.json
+feedbacks.jsonl
+notify_queue.jsonl
+kline_cache/
+flow_cache/
+.env
+.env.*
+
+# Build artifacts & macOS bundle outputs
+dist/
+Tradt.app/
+macos/Tradt.iconset/
+macos/make_icon
+macos/render_icon
+macos/Tradt_bin
+*.dmg
+
+# Python & macOS system files
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
+.vscode/
+.idea/
