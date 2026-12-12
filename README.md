@@ -6,6 +6,28 @@
 
 ---
 
+## 界面预览
+
+### 个股看盘 & 多模型 AI 投研
+![个股看盘与AI分析](./docs/screenshots/shot-stock-ai.png)
+
+### 多模型 AI 并发会诊
+![多模型AI并发会诊](./docs/screenshots/shot-ai-analysis.png)
+
+### 今日热点词云 & 爆火拆解
+![今日热点词云与爆火拆解](./docs/screenshots/shot-hot.png)
+
+### 资金雷达（行业主力资金流向）
+![资金雷达](./docs/screenshots/shot-radar.png)
+
+### 宽基观测（16 只核心宽基 ETF 共振）
+![宽基观测](./docs/screenshots/shot-broad.png)
+
+### 全球股市（20 大核心指数实时监控）
+![全球股市](./docs/screenshots/shot-global.png)
+
+---
+
 ## 核心特性
 
 1. **个股看盘（A股 / 港股 / 美股）**
