@@ -1,26 +1,48 @@
-# Tradt 个人投资者股票AI监测系统
+<h1 align="center">
+  <img src="./docs/icon.png" width="44" align="absmiddle" alt="Tradt" />&nbsp;&nbsp;Tradt
+</h1>
 
-一款轻量、零外部 Python 依赖的跨市场股票看盘、支持A股、港股以及美股。支持自定义策略回测，可以多模型 AI投研。桌面终端（原生 macOS 应用 + 本地 Web 终端）。
+<p align="center">
+  <a href="https://github.com/Ultree/tradt/stargazers"><img src="https://img.shields.io/github/stars/Ultree/tradt?style=flat&logo=github" alt="GitHub Stars" /></a>
+  <a href="https://github.com/Ultree/tradt/releases"><img src="https://img.shields.io/github/v/release/Ultree/tradt?style=flat&color=2ea44f&label=release" alt="Latest Release" /></a>
+  <a href="https://github.com/Ultree/tradt/releases"><img src="https://img.shields.io/github/downloads/Ultree/tradt/total?style=flat&color=4c1" alt="Downloads" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat" alt="License MIT" /></a>
+  <a href="https://tradt.cc"><img src="https://img.shields.io/badge/macOS_12%2B-Apple_Silicon_%7C_Intel-3b82f6?style=flat" alt="macOS 12+" /></a>
+</p>
 
-> 官网：**[tradt.cc](https://tradt.cc)** · 最新发行版：**[Tradt v2.0.0](https://github.com/Ultree0/tradt/releases/latest)** · 开源协议：MIT
+<h3 align="center">个人投资者的 AI 看盘终端</h3>
+
+<p align="center">
+  轻量、免费、100% 本地隐私的原生 macOS 跨市场看盘与多模型 AI 投研终端。<br />
+  覆盖 A股 / 港股 / 美股实时行情、多模型 AI 并发会诊、7×24 今日热点词云、资金雷达与宽基共振。
+</p>
+
+<h3 align="center">
+  <a href="https://tradt.cc/downloads/Tradt-2.0.0-macOS.dmg">下载 Tradt</a>
+  &nbsp;·&nbsp;
+  <a href="https://tradt.cc">访问官网 tradt.cc →</a>
+</h3>
+
+<p align="center">
+  <a href="https://tradt.cc">
+    <img src="./docs/screenshots/shot-stock.jpg" alt="Tradt 个股看盘界面预览" width="100%" />
+  </a>
+</p>
+
+---
 
 ## 下载安装（Release Assets）
 
 | 安装包（Assets） | 适用平台 | 大小 | 下载 |
 | --- | --- | --- | --- |
-| **`Tradt-2.0.0-macOS.dmg`** | macOS (Apple Silicon / Intel) | 2.3 MB | **[立即下载 (.dmg)](https://github.com/Ultree0/tradt/releases/download/v2.0.0/Tradt-2.0.0-macOS.dmg)** |
-| 全部历史版本与源码归档 | macOS / 源码运行 | - | [查看 Releases](https://github.com/Ultree0/tradt/releases) |
+| **`Tradt-2.0.0-macOS.dmg`** | macOS (Apple Silicon / Intel) | 2.3 MB | **[官网直链下载 (.dmg)](https://tradt.cc/downloads/Tradt-2.0.0-macOS.dmg)** · [GitHub Release](https://github.com/Ultree/tradt/releases/download/v2.0.0/Tradt-2.0.0-macOS.dmg) |
+| 全部历史版本与源码归档 | macOS / 源码运行 | - | [查看 Releases](https://github.com/Ultree/tradt/releases) |
 
-> 下载 `.dmg` 双击打开，将 `Tradt` 拖入「应用程序」即可使用（首次打开如遇系统提示“无法验证开发者”，右键点击 `Tradt.app` → 选择「打开」即可）。
-
-> 覆盖 **A股 / 港股 / 美股** 实时行情、30 日资金流向、资金雷达、16 只核心宽基 ETF 共振观测、全球 20 大指数、今日市场热点词云、多策略库（含 Python 代码策略导入）与 **多模型 AI 并发会诊**。
+> 下载 `.dmg` 双击打开，将 `Tradt` 拖入「应用程序」即可使用（首次打开如遇系统提示“无法验证开发者”，右键点击 `Tradt.app` → 选择「打开」，或在终端运行 `xattr -cr /Applications/Tradt.app` 即可）。
 
 ---
 
-## 界面预览
-
-### 个股看盘（K线 / 均线 / 买卖点 / MACD / 五档盘口）
-![个股看盘](./docs/screenshots/shot-stock.jpg)
+## 更多界面预览
 
 ### 多模型 AI 并发会诊（DeepSeek + Gemini 共识对比）
 ![多模型AI并发会诊](./docs/screenshots/shot-ai-analysis.jpg)
@@ -68,7 +90,7 @@
 ### 方式一：直接从源码运行（仅需系统自带 Python 3）
 
 ```bash
-git clone https://github.com/Ultree0/tradt.git
+git clone https://github.com/Ultree/tradt.git
 cd tradt
 python3 server.py
 ```
