@@ -8,23 +8,23 @@
 
 ## 界面预览
 
-### 个股看盘 & 多模型 AI 投研
-![个股看盘与AI分析](./docs/screenshots/shot-stock-ai.png)
+### 个股看盘（K线 / 均线 / 买卖点 / MACD / 五档盘口）
+![个股看盘](./docs/screenshots/shot-stock.jpg)
 
-### 多模型 AI 并发会诊
-![多模型AI并发会诊](./docs/screenshots/shot-ai-analysis.png)
+### 多模型 AI 并发会诊（DeepSeek + Gemini 共识对比）
+![多模型AI并发会诊](./docs/screenshots/shot-ai-analysis.jpg)
 
-### 今日热点词云 & 爆火拆解
-![今日热点词云与爆火拆解](./docs/screenshots/shot-hot.png)
+### 今日热点词云 & 4条爆火拆解
+![今日热点词云与爆火拆解](./docs/screenshots/shot-hot.jpg)
 
 ### 资金雷达（行业主力资金流向）
-![资金雷达](./docs/screenshots/shot-radar.png)
+![资金雷达](./docs/screenshots/shot-radar.jpg)
 
 ### 宽基观测（16 只核心宽基 ETF 共振）
-![宽基观测](./docs/screenshots/shot-broad.png)
+![宽基观测](./docs/screenshots/shot-broad.jpg)
 
 ### 全球股市（20 大核心指数实时监控）
-![全球股市](./docs/screenshots/shot-global.png)
+![全球股市](./docs/screenshots/shot-global.jpg)
 
 ---
 
