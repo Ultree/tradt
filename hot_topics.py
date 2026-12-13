@@ -248,12 +248,8 @@ def fetch_7x24_news(days: int = 1, force_refresh: bool = False) -> List[dict]:
             f"?page={page}&page_size=100&zhibo_id=152&tag_id=0&type=0"
         )
         try:
-            req = urllib.request.Request(
-                url,
-                headers={"User-Agent": "Mozilla/5.0", "Referer": "https://finance.sina.com.cn/"},
-            )
-            with urllib.request.urlopen(req, timeout=8, context=_SSL_CTX) as resp:
-                obj = json.loads(resp.read().decode("utf-8", errors="ignore"))
+            raw_bytes = data_source._http_get_bytes(url, timeout=8.0, referer="https://finance.sina.com.cn/", retries=2)
+            obj = json.loads(raw_bytes.decode("utf-8", errors="ignore"))
             rows = ((obj.get("result") or {}).get("data") or {}).get("feed", {}).get("list") or []
             if not rows:
                 break

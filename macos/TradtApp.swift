@@ -423,13 +423,24 @@ class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDe
 
     func resolvePythonPath() -> String {
         let candidates = [
-            "/usr/bin/python3",
             "/opt/homebrew/bin/python3",
             "/usr/local/bin/python3",
+            "/Library/Frameworks/Python.framework/Versions/Current/bin/python3",
+            "/usr/bin/python3",
         ]
         for p in candidates {
             if FileManager.default.isExecutableFile(atPath: p) {
-                return p
+                let test = Process()
+                test.executableURL = URL(fileURLWithPath: p)
+                test.arguments = ["-c", "import sys"]
+                test.standardOutput = FileHandle.nullDevice
+                test.standardError = FileHandle.nullDevice
+                if (try? test.run()) != nil {
+                    test.waitUntilExit()
+                    if test.terminationStatus == 0 {
+                        return p
+                    }
+                }
             }
         }
         return "/usr/bin/python3"

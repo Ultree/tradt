@@ -13,6 +13,16 @@ import urllib.request
 from typing import List, Tuple, Union
 
 _SSL_CTX = ssl.create_default_context()
+_SSL_UNVERIFIED = ssl._create_unverified_context()
+
+
+def _urlopen_resilient(req: urllib.request.Request, timeout: float = 28.0):
+    try:
+        return urllib.request.urlopen(req, timeout=timeout, context=_SSL_CTX)
+    except urllib.error.URLError as e:
+        if "CERTIFICATE_VERIFY_FAILED" in str(e) or isinstance(getattr(e, "reason", None), ssl.SSLError):
+            return urllib.request.urlopen(req, timeout=timeout, context=_SSL_UNVERIFIED)
+        raise
 
 
 def _is_local_url(url: str) -> bool:
@@ -69,7 +79,7 @@ def _call_llm(ai_cfg: dict, prompt: str) -> tuple:
             for g_url in urls:
                 try:
                     req = urllib.request.Request(g_url, data=payload, headers=g_headers, method="POST")
-                    with urllib.request.urlopen(req, timeout=28, context=_SSL_CTX) as resp:
+                    with _urlopen_resilient(req, timeout=28) as resp:
                         obj = json.loads(resp.read().decode("utf-8", errors="ignore"))
                     text = obj["candidates"][0]["content"]["parts"][0]["text"].strip()
                     return text, model, "", int((time.time() - t0) * 1000)
@@ -91,7 +101,7 @@ def _call_llm(ai_cfg: dict, prompt: str) -> tuple:
             "temperature": 0.4,
         }).encode("utf-8")
         req = urllib.request.Request(url, data=payload, headers=headers, method="POST")
-        with urllib.request.urlopen(req, timeout=28, context=_SSL_CTX) as resp:
+        with _urlopen_resilient(req, timeout=28) as resp:
             obj = json.loads(resp.read().decode("utf-8", errors="ignore"))
         text = obj["choices"][0]["message"]["content"].strip()
         return text, model, "", int((time.time() - t0) * 1000)

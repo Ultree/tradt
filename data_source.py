@@ -22,6 +22,11 @@ FLOW_CACHE_DIR = os.path.join(_DATA_ROOT, "flow_cache")
 _CACHE: Dict[str, Tuple[float, object]] = {}
 _UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
 _SSL_CTX = ssl.create_default_context()
+_SSL_UNVERIFIED = ssl._create_unverified_context()
+_DIRECT_OPENER = urllib.request.build_opener(
+    urllib.request.ProxyHandler({}),
+    urllib.request.HTTPSHandler(context=_SSL_UNVERIFIED),
+)
 
 
 def _cache_get(key: str, ttl: float):
@@ -136,14 +141,20 @@ def _http_get_bytes(url: str, timeout: float = 8.0, referer: str = "", retries: 
         headers["Referer"] = referer
     last_err = None
     for attempt in range(retries):
+        req = urllib.request.Request(url, headers=headers)
         try:
-            req = urllib.request.Request(url, headers=headers)
             with urllib.request.urlopen(req, timeout=timeout, context=_SSL_CTX) as resp:
                 return resp.read()
         except Exception as e:
             last_err = e
+            # 兼容旧版 macOS / Intel Mac 缺少 Python 根证书或系统代理异常：自动切换直连兜底
+            try:
+                with _DIRECT_OPENER.open(req, timeout=timeout) as resp:
+                    return resp.read()
+            except Exception as e2:
+                last_err = e2
             if attempt + 1 < retries:
-                time.sleep(0.35)
+                time.sleep(0.3)
     raise last_err
 
 

@@ -6,7 +6,7 @@
   <a href="https://github.com/Ultree/tradt/stargazers"><img src="https://img.shields.io/github/stars/Ultree/tradt?style=flat&logo=github" alt="GitHub Stars" /></a>
   <a href="https://github.com/Ultree/tradt/releases"><img src="https://img.shields.io/github/v/release/Ultree/tradt?style=flat&color=2ea44f&label=release" alt="Latest Release" /></a>
   <a href="https://github.com/Ultree/tradt/releases"><img src="https://img.shields.io/github/downloads/Ultree/tradt/total?style=flat&color=4c1" alt="Downloads" /></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat" alt="License MIT" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue?style=flat" alt="License AGPL-3.0" /></a>
   <a href="https://tradt.cc"><img src="https://img.shields.io/badge/macOS_12%2B-Apple_Silicon_%7C_Intel-3b82f6?style=flat" alt="macOS 12+" /></a>
 </p>
 
@@ -123,4 +123,7 @@ chmod +x macos/build_app.sh
 
 ## License
 
-[MIT License](./LICENSE)
+本项目采用 **[GNU Affero General Public License v3.0 (AGPL-3.0)](./LICENSE)** 开源协议。
+
+- 个人学习、使用、修改与二次开发均免费开放；若基于本项目修改并对外分发或部署为网络服务，须遵循 AGPL-3.0 协议同步开源对应代码。
+- 如需闭源商业集成或企业商业授权，请通过官网 **[tradt.cc](https://tradt.cc)** 联系作者获取商业许可。
