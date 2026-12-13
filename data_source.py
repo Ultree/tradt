@@ -9,6 +9,7 @@ import concurrent.futures
 import json
 import os
 import ssl
+import subprocess
 import time
 import urllib.parse
 import urllib.request
@@ -27,6 +28,10 @@ _DIRECT_OPENER = urllib.request.build_opener(
     urllib.request.ProxyHandler({}),
     urllib.request.HTTPSHandler(context=_SSL_UNVERIFIED),
 )
+# macOS 11/12/13 系统自带 Python 3.9 底层为老旧 LibreSSL 2.8.3，与现代 HTTPS 站点握手会报 EOF；
+# 检测到 LibreSSL 2.x 时自动优先走 macOS 原生 /usr/bin/curl（原生 TLS 1.3 栈）
+_HAS_CURL = os.path.isfile("/usr/bin/curl")
+_PREFER_CURL = _HAS_CURL and ("LibreSSL 2." in getattr(ssl, "OPENSSL_VERSION", ""))
 
 
 def _cache_get(key: str, ttl: float):
@@ -135,26 +140,69 @@ def get_eastmoney_secid(code: str) -> str:
     return f"{market_num}.{digits}"
 
 
+def _curl_get_bytes(url: str, timeout: float = 8.0, referer: str = "", bypass_proxy: bool = False) -> bytes:
+    cmd = [
+        "/usr/bin/curl",
+        "-fsSL",
+        "--max-time",
+        str(max(3, int(round(timeout)))),
+        "-A",
+        _UA,
+    ]
+    if referer:
+        cmd += ["-e", referer]
+    if bypass_proxy:
+        cmd += ["--noproxy", "*"]
+    cmd.append(url)
+    res = subprocess.run(cmd, capture_output=True, timeout=timeout + 3.0)
+    if res.returncode != 0:
+        err = res.stderr.decode("utf-8", errors="ignore").strip()
+        raise RuntimeError(f"curl exit {res.returncode}: {err[:140]}")
+    return res.stdout
+
+
 def _http_get_bytes(url: str, timeout: float = 8.0, referer: str = "", retries: int = 2) -> bytes:
+    global _PREFER_CURL
     headers = {"User-Agent": _UA, "Connection": "close"}
     if referer:
         headers["Referer"] = referer
     last_err = None
     for attempt in range(retries):
-        req = urllib.request.Request(url, headers=headers)
-        try:
-            with urllib.request.urlopen(req, timeout=timeout, context=_SSL_CTX) as resp:
-                return resp.read()
-        except Exception as e:
-            last_err = e
-            # 兼容旧版 macOS / Intel Mac 缺少 Python 根证书或系统代理异常：自动切换直连兜底
+        if _PREFER_CURL and _HAS_CURL:
             try:
-                with _DIRECT_OPENER.open(req, timeout=timeout) as resp:
+                return _curl_get_bytes(url, timeout=timeout, referer=referer, bypass_proxy=False)
+            except Exception as e:
+                last_err = e
+                try:
+                    return _curl_get_bytes(url, timeout=timeout, referer=referer, bypass_proxy=True)
+                except Exception as e2:
+                    last_err = e2
+        else:
+            req = urllib.request.Request(url, headers=headers)
+            try:
+                with urllib.request.urlopen(req, timeout=timeout, context=_SSL_CTX) as resp:
                     return resp.read()
-            except Exception as e2:
-                last_err = e2
-            if attempt + 1 < retries:
-                time.sleep(0.3)
+            except Exception as e:
+                last_err = e
+                if _HAS_CURL:
+                    try:
+                        data = _curl_get_bytes(url, timeout=timeout, referer=referer, bypass_proxy=False)
+                        if "EOF occurred" in str(e) or "SSLError" in str(e) or "CERTIFICATE" in str(e):
+                            _PREFER_CURL = True
+                        return data
+                    except Exception:
+                        try:
+                            return _curl_get_bytes(url, timeout=timeout, referer=referer, bypass_proxy=True)
+                        except Exception as e3:
+                            last_err = e3
+                else:
+                    try:
+                        with _DIRECT_OPENER.open(req, timeout=timeout) as resp:
+                            return resp.read()
+                    except Exception as e2:
+                        last_err = e2
+        if attempt + 1 < retries:
+            time.sleep(0.3)
     raise last_err
 
 

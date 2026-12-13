@@ -6,7 +6,9 @@ AI 投研助手引擎（支持 4 种模式：AI大盘分析 / AI持仓体检 / A
 
 import concurrent.futures
 import json
+import os
 import ssl
+import subprocess
 import time
 import urllib.error
 import urllib.request
@@ -14,12 +16,73 @@ from typing import List, Tuple, Union
 
 _SSL_CTX = ssl.create_default_context()
 _SSL_UNVERIFIED = ssl._create_unverified_context()
+_HAS_CURL = os.path.isfile("/usr/bin/curl")
+_PREFER_CURL = _HAS_CURL and ("LibreSSL 2." in getattr(ssl, "OPENSSL_VERSION", ""))
+
+
+class _SimpleResp:
+    def __init__(self, body: bytes):
+        self._body = body
+
+    def read(self) -> bytes:
+        return self._body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return False
+
+
+def _curl_post(url: str, payload: bytes, headers: dict, timeout: float = 28.0) -> _SimpleResp:
+    cmd = [
+        "/usr/bin/curl",
+        "-sS",
+        "-X",
+        "POST",
+        "--max-time",
+        str(max(5, int(round(timeout)))),
+        "-w",
+        "\n%{http_code}",
+        "--data-binary",
+        "@-",
+    ]
+    for k, v in (headers or {}).items():
+        cmd += ["-H", f"{k}: {v}"]
+    cmd.append(url)
+    res = subprocess.run(cmd, input=payload, capture_output=True, timeout=timeout + 3.0)
+    if res.returncode != 0:
+        err = res.stderr.decode("utf-8", errors="ignore").strip()
+        raise RuntimeError(f"curl exit {res.returncode}: {err[:160]}")
+    out = res.stdout
+    idx = out.rfind(b"\n")
+    if idx != -1:
+        body = out[:idx]
+        code_str = out[idx + 1:].decode("utf-8", errors="ignore").strip()
+        code = int(code_str) if code_str.isdigit() else 200
+    else:
+        body, code = out, 200
+    if code >= 400:
+        detail = ""
+        try:
+            err_obj = json.loads(body.decode("utf-8", errors="ignore"))
+            detail = (err_obj.get("error") or {}).get("message") or body.decode("utf-8", errors="ignore")[:160]
+        except Exception:
+            detail = body.decode("utf-8", errors="ignore")[:160]
+        raise RuntimeError(f"HTTP {code}: {detail}")
+    return _SimpleResp(body)
 
 
 def _urlopen_resilient(req: urllib.request.Request, timeout: float = 28.0):
+    global _PREFER_CURL
+    if _PREFER_CURL and _HAS_CURL:
+        return _curl_post(req.full_url, req.data or b"", dict(req.header_items()), timeout=timeout)
     try:
         return urllib.request.urlopen(req, timeout=timeout, context=_SSL_CTX)
     except urllib.error.URLError as e:
+        if _HAS_CURL and ("EOF occurred" in str(e) or "CERTIFICATE" in str(e) or isinstance(getattr(e, "reason", None), ssl.SSLError)):
+            _PREFER_CURL = True
+            return _curl_post(req.full_url, req.data or b"", dict(req.header_items()), timeout=timeout)
         if "CERTIFICATE_VERIFY_FAILED" in str(e) or isinstance(getattr(e, "reason", None), ssl.SSLError):
             return urllib.request.urlopen(req, timeout=timeout, context=_SSL_UNVERIFIED)
         raise
